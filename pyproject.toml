@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pipecat-deapi"
+version = "0.1.0"
+description = "deAPI services for Pipecat: LLM, speech-to-text and text-to-speech"
+readme = "README.md"
+license = "BSD-2-Clause"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [{ name = "deAPI Inc.", email = "support@deapi.ai" }]
+keywords = ["pipecat", "deapi", "voice", "llm", "speech-to-text", "text-to-speech", "ai"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "pipecat-ai>=1.0.0,<2",
+    "aiohttp>=3.9,<4",
+    "soundfile>=0.13",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.23", "ruff>=0.6", "build"]
+
+[project.urls]
+Homepage = "https://deapi.ai"
+Documentation = "https://docs.deapi.ai"
+Source = "https://github.com/deapi-ai/pipecat-deapi"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pipecat_deapi"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100

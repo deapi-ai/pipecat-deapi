@@ -1,0 +1,9 @@
+*.egg-info/
+.env
+.pytest_cache/
+.ruff_cache/
+.venv/
+__pycache__/
+demo/out/
+dist/
+scratch/
