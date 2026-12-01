@@ -8,19 +8,21 @@
   transcript comes back in the same response, with automatic language detection.
 - **`DeAPITTSService`**: text-to-speech with deAPI's voices (Kokoro and others).
 
-![Demo](demo/demo.gif)
+![Demo](https://raw.githubusercontent.com/deapi-ai/pipecat-deapi/main/demo/demo.gif)
 
-The clip above is a real-time recording of the pipeline in [`demo/`](demo/): a scripted user
+The clip above is a real-time recording of the pipeline in [`demo/`](https://github.com/deapi-ai/pipecat-deapi/tree/main/demo): a scripted user
 asks a question, the agent calls a function and answers, then gets interrupted mid-story.
-The full video with sound is [`demo/demo.mp4`](demo/demo.mp4).
+The full video with sound is [`demo/demo.mp4`](https://github.com/deapi-ai/pipecat-deapi/blob/main/demo/demo.mp4).
 
 This integration is maintained by deAPI Inc., the company that runs the deAPI service.
 
 ## Installation
 
 ```bash
-pip install git+https://github.com/deapi-ai/pipecat-deapi
+pip install pipecat-deapi
 ```
+
+or `uv add pipecat-deapi`.
 
 You also need a deAPI API key. Create one in the
 [deAPI panel](https://app.deapi.ai/settings/api-keys) and set it as `DEAPI_API_KEY`.
@@ -93,7 +95,8 @@ speaking, the segment is uploaded, and one `TranscriptionFrame` is pushed with t
 It needs a VAD analyzer in the pipeline, as in the example.
 
 - Model: `FluidSpeechPro` (the default and, today, the only synchronous model).
-- A segment can be up to 60 seconds long.
+- The clip length limit is the API's: a longer segment is refused with the API's message,
+  which states the current limit, and comes back as an `ErrorFrame`.
 - The language is detected automatically and reported on the frame.
 - One final transcript is pushed per segment.
 - Billing is per second of audio; a segment with no speech returns nothing.
@@ -104,7 +107,7 @@ It needs a VAD analyzer in the pipeline, as in the example.
 | - | - | - |
 | `model` | `Kokoro` | Also `Chatterbox`, `Qwen3_TTS_12Hz_1_7B_CustomVoice`, `Qwen3_TTS_12Hz_1_7B_VoiceDesign` |
 | `voice` | `af_nova` | Voices belong to the model. On `Kokoro` the prefix picks the language (`af_`/`am_` US English, `bf_`/`bm_` British English, `ef_`/`em_` Spanish, and more); the OpenAI voice names work too |
-| `speed` | model default | `Kokoro` accepts 0.5 to 2.0; the other models only 1.0 |
+| `speed` | model default | Speed multiplier; the accepted range depends on the model, and the API rejects a value outside it |
 | `instructions` | not set | A description of the voice, for the voice-design model only |
 | `language` | from the voice | Set it to override the language chosen from the voice |
 
@@ -112,11 +115,11 @@ Each sentence is synthesized as one complete audio file and played as soon as it
 
 ## Running the example
 
-[`examples/voice_agent.py`](examples/voice_agent.py) is a complete voice agent on deAPI alone:
+[`examples/voice_agent.py`](https://github.com/deapi-ai/pipecat-deapi/blob/main/examples/voice_agent.py) is a complete voice agent on deAPI alone:
 speech-to-text, an LLM with a function call, and the voice.
 
 ```bash
-pip install git+https://github.com/deapi-ai/pipecat-deapi "pipecat-ai[silero,webrtc,runner]" python-dotenv
+pip install pipecat-deapi "pipecat-ai[silero,webrtc,runner]" python-dotenv
 export DEAPI_API_KEY=sk-dp-...
 python examples/voice_agent.py
 ```
@@ -142,4 +145,4 @@ To record the demo again: `python demo/record_demo.py`, then `python demo/render
 
 ## License
 
-BSD 2-Clause. See [LICENSE](LICENSE).
+BSD 2-Clause. See [LICENSE](https://github.com/deapi-ai/pipecat-deapi/blob/main/LICENSE).

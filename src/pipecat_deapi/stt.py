@@ -49,9 +49,9 @@ class DeAPISTTService(SegmentedSTTService):
     """Speech-to-text service using deAPI's synchronous transcription endpoint.
 
     Each speech segment found by the pipeline's VAD is uploaded as a WAV file and
-    the transcript comes back in the same response. The endpoint accepts clips of
-    up to 60 seconds, detects the language automatically, and is billed per second
-    of audio. One ``TranscriptionFrame`` is pushed per segment.
+    the transcript comes back in the same response. The endpoint detects the language
+    automatically and is billed per second of audio; a segment longer than the API's
+    clip limit is refused with the API's message, pushed as an ``ErrorFrame``. One ``TranscriptionFrame`` is pushed per segment.
     """
 
     Settings = DeAPISTTSettings

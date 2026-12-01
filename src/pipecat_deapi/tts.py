@@ -43,8 +43,8 @@ class DeAPITTSSettings(TTSSettings):
     """Settings for DeAPITTSService.
 
     Parameters:
-        speed: Speech speed multiplier. ``Kokoro`` accepts 0.5 to 2.0; the other
-            models accept only 1.0. ``None`` leaves it to the model.
+        speed: Speech speed multiplier. The accepted range depends on the model;
+            the API rejects a value outside it. ``None`` leaves it to the model.
         instructions: A description of the voice, for the voice-design model
             (``Qwen3_TTS_12Hz_1_7B_VoiceDesign``) only. Other models reject it.
     """

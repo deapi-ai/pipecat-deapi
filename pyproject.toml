@@ -36,6 +36,9 @@ Source = "https://github.com/deapi-ai/pipecat-deapi"
 [tool.hatch.build.targets.wheel]
 packages = ["src/pipecat_deapi"]
 
+[tool.hatch.build.targets.sdist]
+exclude = ["demo/*.gif", "demo/*.mp4", ".github"]
+
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
 testpaths = ["tests"]
