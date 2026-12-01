@@ -19,7 +19,7 @@ This integration is maintained by deAPI Inc., the company that runs the deAPI se
 ## Installation
 
 ```bash
-pip install pipecat-deapi
+pip install git+https://github.com/deapi-ai/pipecat-deapi
 ```
 
 You also need a deAPI API key. Create one in the
@@ -116,7 +116,7 @@ Each sentence is synthesized as one complete audio file and played as soon as it
 speech-to-text, an LLM with a function call, and the voice.
 
 ```bash
-pip install pipecat-deapi "pipecat-ai[silero,webrtc,runner]" python-dotenv
+pip install git+https://github.com/deapi-ai/pipecat-deapi "pipecat-ai[silero,webrtc,runner]" python-dotenv
 export DEAPI_API_KEY=sk-dp-...
 python examples/voice_agent.py
 ```
