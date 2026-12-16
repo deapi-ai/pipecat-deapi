@@ -30,8 +30,10 @@ class DeAPILLMSettings(BaseOpenAILLMService.Settings):
             spoken token, so this service defaults to ``"none"`` (reasoning off)
             to keep a voice conversation responsive. Raise it for tasks that
             need working out. Not every model accepts every value:
-            ``glm-5.3`` takes only ``"low"``, ``"high"`` and ``"max"``, and
-            ``gpt-6-luna`` does not take ``"minimal"``. An unsupported value is
+            ``glm-5.3`` takes only ``"low"``, ``"high"`` and ``"max"``,
+            ``glm-5.4``, ``minimax-m3.1-flash``, ``mimo-v2.6-flash`` and
+            ``minimax-m4`` do not take ``"none"``, and ``gpt-6-luna`` does not
+            take ``"minimal"``. An unsupported value is
             rejected by the API with the list of values the model supports.
             ``None`` leaves the choice to the model's own default.
     """

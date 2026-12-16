@@ -84,7 +84,8 @@ llm = DeAPILLMService(
 ```
 
 Not every model accepts every value. `glm-5.3` takes only `low`, `high` and `max`, so set one
-of those when you use it; `gpt-6-luna` does not take `minimal`. The API rejects an unsupported
+of those when you use it; `glm-5.4`, `minimax-m3.1-flash`, `mimo-v2.6-flash` and `minimax-m4` do not take
+`none` (set another level, or `None`); `gpt-6-luna` does not take `minimal`. The API rejects an unsupported
 value with the list of values the model supports. All other `OpenAILLMService` settings
 (`temperature`, `max_tokens`, tools, and so on) work unchanged.
 
